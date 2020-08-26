@@ -8,6 +8,7 @@
 
 ## Useful Links
 * [Nested Arrays in MongoDB](https://stackoverflow.com/questions/17303833/mongodb-nested-array-query)
+* [Tutorial showing MQL for nested documents](https://docs.mongodb.com/manual/tutorial/query-embedded-documents/)
 
 
 # Flask
