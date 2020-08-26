@@ -4,6 +4,7 @@
 * Find all Cafes in Clare ==>  db.cafes.find({ 'location' : 'Clare' } )
 * Find just the names of users in the users collection ==>  db.users.find({}, {"name": 1 });
 * Find just the ids of users in the users collection ==>  db.users.find({}, {"_id": 1 });
+* Find just the name and password, but ignore _id ==> db.users.find({}, {"_id" : 0, "name": 1 , 'password' : 1} );
 
 Useful Links
 * [Nested Arrays in MongoDB](https://stackoverflow.com/questions/17303833/mongodb-nested-array-query)
