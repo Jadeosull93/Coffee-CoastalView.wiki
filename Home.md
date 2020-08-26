@@ -1,4 +1,5 @@
 # MongoDB
+## Basics
 * Find all users whose names correspond to JadeOSull and Claire  ==>  db.users.find({name: {$in: ["JadeOSull", "Claire"]} } )
 * Find all users whose name is JadeOSull ==>  db.users.find( {name: "JadeOSull"} )
 * Find all Cafes in Clare ==>  db.cafes.find({ 'location' : 'Clare' } )
@@ -7,6 +8,19 @@
 * Find just the name and password, but ignore _id ==> db.users.find({}, {"_id" : 0, "name": 1 , 'password' : 1} );
 * Find all the field except image, including nested reviews ==> db.cafes.find({}, {"_id" : 0, "name": 1, "location" : 1, "address" : 1, "reviews" : 1 } );
 * How to drop a collection db.cafescollection.drop()
+* How to find a sub document called 'reviews' ==> db.cafescollection.find({} , {'reviews.details' : 1})
+
+### How to insert a document with a nested array or sub document
+db.cafescollection.insertMany( [
+{ "name" : "Moher Cottage", "location" : "Clare", "address" : "Cliffs of Moher, St Brigid's Well, Co. Clare, Ireland", "imagepath" : "images/1.jpg", "reviews" : [ { "user_id": new ObjectId("5f37de16eff979e210406d81"),"details": "Lovely coffee and very handsome staff!" },] },
+{ "name" : "Dodi", "location" : "Clare", "address" : "Main St, Dough, Lahinch, Co. Clare, Ireland", "imagepath" : "images/2.jpg","reviews" : [ { "user_id": new ObjectId("5f37de16eff979e210406d81"),"details": "Lovely coffee and  helpful staff!" },] },
+{ "name" : "Ground & Co", "location" : "Galway", "address" : "Aquarium Building, Salthill, Co. Galway, Ireland", "imagepath" : "images/3.jpg","reviews" :  [ { "user_id": new ObjectId("5f37de16eff979e210406d81"),"details": "Lovely coffee and very helpful staff!" },] },
+{ "name" : "This Must Be The Place", "location" : "Mayo", "address" : "High St, Cahernamart, Westport, Co. Mayo, F28 Y440, Ireland" , "imagepath" : "images/4.jpg", "reviews" :  [ { "user_id": new ObjectId("5f37de16eff979e210406d81"),"details": "Lovely coffee and very efficient staff!" },] },
+{ "name" : "My Boy Blue", "location" : "Kerry", "address" : "Holyground, Dingle, Co. Kerry, Ireland", "imagepath" : "images/5.jpg", "reviews" : [ { "user_id": new ObjectId("5f37de16eff979e210406d81"),"details": "Lovely coffee" },] },
+{ "name" : "Bean in Dingle", "location" : "Kerry", "address" : "Green St, Dingle, Co. Kerry, Ireland", "imagepath" : "images/6.jpg", "reviews" :  [ { "user_id": new ObjectId("5f37de16eff979e210406d81"),"details": "Lovely coffee, great service and very helpful staff!" },] },
+{ "name" : "Foam", "location" : "Donegal", "address" : "Main St, Drumacrin, Bundoran, Co. Donegal, F94 N281, Ireland" ,"imagepath" : "images/7.jpg", "reviews" :  [ { "user_id": new ObjectId("5f37de16eff979e210406d81"),"details": "Lovely coffee and food!" },] },
+{ "name" : "The Old Barracks Roastery", "location" : "Tipperary", "address" : "Birdhill, Co. Tipperary ", "imagepath" : "images/8.jpg", "reviews" :  [ { "user_id": new ObjectId("5f37de16eff979e210406d81"),"details": "Lovely location and very helpful staff!" },] },
+])
 
 ## Useful Links
 * [Nested Arrays in MongoDB](https://stackoverflow.com/questions/17303833/mongodb-nested-array-query)
