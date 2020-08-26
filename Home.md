@@ -2,7 +2,8 @@
 * Find all users whose names correspond to JadeOSull and Claire  ==>  db.users.find({name: {$in: ["JadeOSull", "Claire"]} } )
 * Find all users whose name is JadeOSull ==>  db.users.find( {name: "JadeOSull"} )
 * Find all Cafes in Clare ==>  db.cafes.find({ 'location' : 'Clare' } )
-* 
+* Find just the names of users in the users collection ==>  db.users.find({}, {"name": 1 });
+* Find just the ids of users in the users collection ==>  db.users.find({}, {"_id": 1 });
 
 Useful Links
 * [Nested Arrays in MongoDB](https://stackoverflow.com/questions/17303833/mongodb-nested-array-query)
