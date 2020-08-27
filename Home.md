@@ -53,6 +53,8 @@ If we now type `moher` <br/>
 ### how to add a new review to the reviews array
 `var moher = db.cafes.findOne({name: "Moher Cottage"})`<br/>
 `moher.reviews[moher.reviews.length] = {  "user_name" : "Precious", "details" : "Really nice staff and food" }` <br/>
+or use this method <br/>
+`db.cafes.findOne({name: "Moher Cottage"}).reviews[moher.reviews.length] = {  "user_name" : "John", "details" : "Really nice staff , atmosphere and food" }`<br/>
 
 # Flask
 ## Useful Links
