@@ -11,19 +11,19 @@
 * How to find a sub document called 'reviews' ==> db.cafescollection.find({} , {'reviews.details' : 1})
 
 ### How to insert a document with a nested array or sub document
-db.cafescollection.insertMany( [
-{ "name" : "Moher Cottage", "location" : "Clare", "address" : "Cliffs of Moher, St Brigid's Well, Co. Clare, Ireland", "imagepath" : "images/1.jpg", "reviews" : [ { "user_id": new ObjectId("5f37de16eff979e210406d81"),"details": "Lovely coffee and very handsome staff!" },] },
-{ "name" : "Dodi", "location" : "Clare", "address" : "Main St, Dough, Lahinch, Co. Clare, Ireland", "imagepath" : "images/2.jpg","reviews" : [ { "user_id": new ObjectId("5f37de16eff979e210406d81"),"details": "Lovely coffee and  helpful staff!" },] },
-{ "name" : "Ground & Co", "location" : "Galway", "address" : "Aquarium Building, Salthill, Co. Galway, Ireland", "imagepath" : "images/3.jpg","reviews" :  [ { "user_id": new ObjectId("5f37de16eff979e210406d81"),"details": "Lovely coffee and very helpful staff!" },] },
-{ "name" : "This Must Be The Place", "location" : "Mayo", "address" : "High St, Cahernamart, Westport, Co. Mayo, F28 Y440, Ireland" , "imagepath" : "images/4.jpg", "reviews" :  [ { "user_id": new ObjectId("5f37de16eff979e210406d81"),"details": "Lovely coffee and very efficient staff!" },] },
-{ "name" : "My Boy Blue", "location" : "Kerry", "address" : "Holyground, Dingle, Co. Kerry, Ireland", "imagepath" : "images/5.jpg", "reviews" : [ { "user_id": new ObjectId("5f37de16eff979e210406d81"),"details": "Lovely coffee" },] },
-{ "name" : "Bean in Dingle", "location" : "Kerry", "address" : "Green St, Dingle, Co. Kerry, Ireland", "imagepath" : "images/6.jpg", "reviews" :  [ { "user_id": new ObjectId("5f37de16eff979e210406d81"),"details": "Lovely coffee, great service and very helpful staff!" },] },
-{ "name" : "Foam", "location" : "Donegal", "address" : "Main St, Drumacrin, Bundoran, Co. Donegal, F94 N281, Ireland" ,"imagepath" : "images/7.jpg", "reviews" :  [ { "user_id": new ObjectId("5f37de16eff979e210406d81"),"details": "Lovely coffee and food!" },] },
-{ "name" : "The Old Barracks Roastery", "location" : "Tipperary", "address" : "Birdhill, Co. Tipperary ", "imagepath" : "images/8.jpg", "reviews" :  [ { "user_id": new ObjectId("5f37de16eff979e210406d81"),"details": "Lovely location and very helpful staff!" },] },
-])
+`db.cafescollection.insertMany( [`
+`{ "name" : "Moher Cottage", "location" : "Clare", "address" : "Cliffs of Moher, St Brigid's Well, Co. Clare, Ireland", "imagepath" : "images/1.jpg", "reviews" : [ { "user_id": new ObjectId("5f37de16eff979e210406d81"),"details": "Lovely coffee and very handsome staff!" },] },`
+`{ "name" : "Dodi", "location" : "Clare", "address" : "Main St, Dough, Lahinch, Co. Clare, Ireland", "imagepath" : "images/2.jpg","reviews" : [ { "user_id": new ObjectId("5f37de16eff979e210406d81"),"details": "Lovely coffee and  helpful staff!" },] },`
+`{ "name" : "Ground & Co", "location" : "Galway", "address" : "Aquarium Building, Salthill, Co. Galway, Ireland", "imagepath" : "images/3.jpg","reviews" :  [ { "user_id": new ObjectId("5f37de16eff979e210406d81"),"details": "Lovely coffee and very helpful staff!" },] },`
+`{ "name" : "This Must Be The Place", "location" : "Mayo", "address" : "High St, Cahernamart, Westport, Co. Mayo, F28 Y440, Ireland" , "imagepath" : "images/4.jpg", "reviews" :  [ { "user_id": new ObjectId("5f37de16eff979e210406d81"),"details": "Lovely coffee and very efficient staff!" },] },`
+`{ "name" : "My Boy Blue", "location" : "Kerry", "address" : "Holyground, Dingle, Co. Kerry, Ireland", "imagepath" : "images/5.jpg", "reviews" : [ { "user_id": new ObjectId("5f37de16eff979e210406d81"),"details": "Lovely coffee" },] },`
+`{ "name" : "Bean in Dingle", "location" : "Kerry", "address" : "Green St, Dingle, Co. Kerry, Ireland", "imagepath" : "images/6.jpg", "reviews" :  [ { "user_id": new ObjectId("5f37de16eff979e210406d81"),"details": "Lovely coffee, great service and very helpful staff!" },] },`
+`{ "name" : "Foam", "location" : "Donegal", "address" : "Main St, Drumacrin, Bundoran, Co. Donegal, F94 N281, Ireland" ,"imagepath" : "images/7.jpg", "reviews" :  [ { "user_id": new ObjectId("5f37de16eff979e210406d81"),"details": "Lovely coffee and food!" },] },`
+`{ "name" : "The Old Barracks Roastery", "location" : "Tipperary", "address" : "Birdhill, Co. Tipperary ", "imagepath" : "images/8.jpg", "reviews" :  [ { "user_id": new ObjectId("5f37de16eff979e210406d81"),"details": "Lovely location and very helpful staff!" },] },`
+`])`
 
 ### How to Insert one new entry
-db.cafescollection.insertOne(  { "name" : "The Coffee Pot", "location" : "Clare", "address" : "The Coffee Pot, St Mary's Well, Co. Clare, Ireland", "imagepath" : "images/10.jpg", "reviews" : [ { "user_id": new ObjectId("5f37de16eff979e210406d81"),"details": "Lovely coffee and very handsome staff!" }]} )
+`db.cafescollection.insertOne(  { "name" : "The Coffee Pot", "location" : "Clare", "address" : "The Coffee Pot, St Mary's Well, Co. Clare, Ireland", "imagepath" : "images/10.jpg", "reviews" : [ { "user_id": new ObjectId("5f37de16eff979e210406d81"),"details": "Lovely coffee and very handsome staff!" }]} )`
 
 
 ### how to insert data into an existing sub document
