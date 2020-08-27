@@ -31,6 +31,7 @@
 `db.cafescollection.insertOne(  { "name" : "The Coffee Pot", "location" : "Clare", "address" : "The Coffee Pot, St Mary's Well, Co. Clare, Ireland", "imagepath" : "images/10.jpg", "reviews" : [ { "user_id": new ObjectId("5f37de16eff979e210406d81"),"details": "Lovely coffee and very handsome staff!" }]} )`
 
 ### How to add a new review to a particular Cafe
+This will remove the other details
 `db.cafes.update({ "name" : "Bean in Dingle" } , {"reviews" : [ { "user_name" : "Jade", "details" : "Ah Lads fabulous  location and very helpful staff!" } ] })` <br/>
 
 ### how to insert data into an existing sub document
