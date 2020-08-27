@@ -22,6 +22,11 @@
 `{ "name" : "The Old Barracks Roastery", "location" : "Tipperary", "address" : "Birdhill, Co. Tipperary ", "imagepath" : "images/8.jpg", "reviews" :  [ { "user_id": new ObjectId("5f37de16eff979e210406d81"),"details": "Lovely location and very helpful staff!" },] },`
 `])`<br/>
 
+
+
+### How to find a specific Cafe
+`db.cafes.find({ "name" : "Bean in Dingle" })` <br/>
+
 ### How to Insert one new entry
 `db.cafescollection.insertOne(  { "name" : "The Coffee Pot", "location" : "Clare", "address" : "The Coffee Pot, St Mary's Well, Co. Clare, Ireland", "imagepath" : "images/10.jpg", "reviews" : [ { "user_id": new ObjectId("5f37de16eff979e210406d81"),"details": "Lovely coffee and very handsome staff!" }]} )`
 
