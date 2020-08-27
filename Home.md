@@ -34,7 +34,7 @@
 * [How to insert data into an existing sub document](https://stackoverflow.com/questions/40758606/how-to-insert-document-or-fields-in-nested-documents-in-mongo)
 
 ### How to get a specific instance
-`var moher = db.cafes.findOne({name: "Moher Cottage"})\`
+`var moher = db.cafes.findOne({name: "Moher Cottage"})`/
 `MongoDB Enterprise atlas-aq3e2k-shard-0:PRIMARY> moher`
 `{`
 	`"_id" : ObjectId("5f46bb2d4c002f5910942206"),`
