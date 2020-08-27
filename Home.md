@@ -33,6 +33,24 @@ db.cafescollection.insertOne(  { "name" : "The Coffee Pot", "location" : "Clare"
 * [Tutorial showing MQL for nested documents](https://docs.mongodb.com/manual/tutorial/query-embedded-documents/)
 * [How to insert data into an existing sub document](https://stackoverflow.com/questions/40758606/how-to-insert-document-or-fields-in-nested-documents-in-mongo)
 
+### How to get a specific instance
+`var moher = db.cafes.findOne({name: "Moher Cottage"})`
+`MongoDB Enterprise atlas-aq3e2k-shard-0:PRIMARY> moher`
+`{`
+	`"_id" : ObjectId("5f46bb2d4c002f5910942206"),`
+	`"name" : "Moher Cottage",`
+	`"location" : "Clare",`
+	`"address" : "Cliffs of Moher, St Brigid's Well, Co. Clare, Ireland",`
+	`"imagepath" : "static/images/1.jpg",`
+	`"reviews" : [`
+		`{`
+			`"user_name" : "Jade",`
+			`"details" : "Lovely coffee and very handsome staff!"`
+		`}`
+	`]`
+`}`
+
+
 # Flask
 ## Useful Links
 * [Very code tutorial on Flask](https://blog.miguelgrinberg.com/post/the-flask-mega-tutorial-part-iii-web-forms) 
