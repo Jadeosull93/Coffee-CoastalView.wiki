@@ -33,7 +33,7 @@
 * [Tutorial showing MQL for nested documents](https://docs.mongodb.com/manual/tutorial/query-embedded-documents/)
 * [How to insert data into an existing sub document](https://stackoverflow.com/questions/40758606/how-to-insert-document-or-fields-in-nested-documents-in-mongo)
 
-### How to get a specific instance
+### How to find a specific instance
 `var moher = db.cafes.findOne({name: "Moher Cottage"})`<br/>
 If we now type `moher` <br/>
 `{`
@@ -50,6 +50,9 @@ If we now type `moher` <br/>
 	`]`
 `}`
 
+### how to add a new review to the reviews array
+`var moher = db.cafes.findOne({name: "Moher Cottage"})`<br/>
+`moher.reviews[moher.reviews.length] = {  "user_name" : "Precious", "details" : "Really nice staff and food" }` <br/>
 
 # Flask
 ## Useful Links
