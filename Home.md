@@ -26,6 +26,8 @@ db.cafescollection.insertMany( [
 db.cafescollection.insertOne(  { "name" : "The Coffee Pot", "location" : "Clare", "address" : "The Coffee Pot, St Mary's Well, Co. Clare, Ireland", "imagepath" : "images/10.jpg", "reviews" : [ { "user_id": new ObjectId("5f37de16eff979e210406d81"),"details": "Lovely coffee and very handsome staff!" }]} )
 
 
+### how to insert data into an existing sub document
+
 ## Useful Links
 * [Nested Arrays in MongoDB](https://stackoverflow.com/questions/17303833/mongodb-nested-array-query)
 * [Tutorial showing MQL for nested documents](https://docs.mongodb.com/manual/tutorial/query-embedded-documents/)
@@ -34,3 +36,5 @@ db.cafescollection.insertOne(  { "name" : "The Coffee Pot", "location" : "Clare"
 # Flask
 ## Useful Links
 * [Very code tutorial on Flask](https://blog.miguelgrinberg.com/post/the-flask-mega-tutorial-part-iii-web-forms) 
+
+* [How to insert data into an existing sub document](https://stackoverflow.com/questions/40758606/how-to-insert-document-or-fields-in-nested-documents-in-mongo)
