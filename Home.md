@@ -34,6 +34,8 @@
 This will remove the other details
 `db.cafes.update({ "name" : "Bean in Dingle" } , {"reviews" : [ { "user_name" : "Jade", "details" : "Ah Lads fabulous  location and very helpful staff!" } ] })` <br/>
 
+This replaces the whole review
+`db.cafes.update({ "name" : "Bean in Dingle" } , {"$set": {"reviews" : [ { "user_name" : "Jade", "details" : "Ah Lads fabulous  location and very helpful staff!" } ] }}, upsert=true)` <br/>
 
 ### How to update the users password
 `db.users.updateOne({ "name" : "Jade" }, {"$set": {'password': "JDJiJDEyJFRlWnRMSGZHUlU4TlFXMlVBaEhuck85QWxDWngwR1lKbmtUWE9xWXBHMzl2TzVocDFJRlFT", }}, upsert=true)`
