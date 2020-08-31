@@ -27,6 +27,11 @@
 ### How to find a specific Cafe
 `db.cafes.find({ "name" : "Bean in Dingle" })` <br/>
 
+
+### How to find all Favourites for a specific user
+db.users.find({ '_id' : ObjectId("5f4d11b9b185468fc2e9be04")} , {'favourites' : 1})</br>
+
+
 ### How to Insert one new entry
 `db.cafescollection.insertOne(  { "name" : "The Coffee Pot", "location" : "Clare", "address" : "The Coffee Pot, St Mary's Well, Co. Clare, Ireland", "imagepath" : "images/10.jpg", "reviews" : [ { "user_id": new ObjectId("5f37de16eff979e210406d81"),"details": "Lovely coffee and very handsome staff!" }]} )`
 
