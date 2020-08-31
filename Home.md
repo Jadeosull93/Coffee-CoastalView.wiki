@@ -45,6 +45,9 @@ This replaces the whole review
 ### How to update the users password
 `db.users.updateOne({ "name" : "Jade" }, {"$set": {'password': "JDJiJDEyJFRlWnRMSGZHUlU4TlFXMlVBaEhuck85QWxDWngwR1lKbmtUWE9xWXBHMzl2TzVocDFJRlFT", }}, upsert=true)`
 
+### how to join two collections, combining review and user details
+ db.cafes.aggregate([{ $lookup: { from: "users" , localField: "user_id", foreignField: "user_id", as: "userdetails" }  }]).pretty()
+
 
 ### how to insert data into an existing sub document
 
