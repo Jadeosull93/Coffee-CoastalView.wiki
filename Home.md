@@ -34,6 +34,11 @@
 This will remove the other details
 `db.cafes.update({ "name" : "Bean in Dingle" } , {"reviews" : [ { "user_name" : "Jade", "details" : "Ah Lads fabulous  location and very helpful staff!" } ] })` <br/>
 
+### How to add a favourite to users
+db.users.update({"name" : "JadeO"}, { $addToSet: { favourites: ObjectId("5f4bca9026e1755ced5287ba") }} )<br/>
+
+
+
 This replaces the whole review
 `db.cafes.update({ "name" : "Bean in Dingle" } , {"$set": {"reviews" : [ { "user_name" : "Jade", "details" : "Ah Lads fabulous  location and very helpful staff!" } ] }}, upsert=true)` <br/>
 
