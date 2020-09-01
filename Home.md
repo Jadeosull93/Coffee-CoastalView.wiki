@@ -63,10 +63,7 @@ This replaces the whole review
 
 ### how to insert data into an existing sub document
 
-## Useful Links
-* [Nested Arrays in MongoDB](https://stackoverflow.com/questions/17303833/mongodb-nested-array-query)
-* [Tutorial showing MQL for nested documents](https://docs.mongodb.com/manual/tutorial/query-embedded-documents/)
-* [How to insert data into an existing sub document](https://stackoverflow.com/questions/40758606/how-to-insert-document-or-fields-in-nested-documents-in-mongo)
+
 
 ### How to find a specific instance
 `var moher = db.cafes.findOne({name: "Moher Cottage"})`<br/>
@@ -90,6 +87,13 @@ If we now type `moher` <br/>
 `moher.reviews[moher.reviews.length] = {  "user_name" : "Precious", "details" : "Really nice staff and food" }` <br/>
 or use this method <br/>
 `db.cafes.findOne({name: "Moher Cottage"}).reviews[moher.reviews.length] = {  "user_name" : "John", "details" : "Really nice staff , atmosphere and food" }`<br/>
+
+# MongoDB
+## Useful Links
+* [Youtube Tutorial on adding data to arrays in MongoDB](https://www.youtube.com/watch?v=dASbEwp79pg)
+* [Nested Arrays in MongoDB](https://stackoverflow.com/questions/17303833/mongodb-nested-array-query)
+* [Tutorial showing MQL for nested documents](https://docs.mongodb.com/manual/tutorial/query-embedded-documents/)
+* [How to insert data into an existing sub document](https://stackoverflow.com/questions/40758606/how-to-insert-document-or-fields-in-nested-documents-in-mongo)
 
 # Flask
 ## Useful Links
