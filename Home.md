@@ -1,14 +1,21 @@
 # MongoDB
 ## Basics
+### Finding
 * Find all users whose names correspond to JadeOSull and Claire  ==>  db.users.find({name: {$in: ["JadeOSull", "Claire"]} } )
 * Find all users whose name is JadeOSull ==>  db.users.find( {name: "JadeOSull"} )
 * Find all Cafes in Clare ==>  db.cafes.find({ 'location' : 'Clare' } )
+* Find all cafes in collection ==> db.getCollection('cafes').find( {})
+* Find review details that match a specific entry ==> db.getCollection('cafes').find( {"reviews.details" : "Oh What a great location and very helpful staff, will definately go back!"}).pretty()
+* Find reviews that match a specific user_id ==> db.getCollection('cafes').find( {"reviews.user_id" : ObjectId("5f4bb4fe4c002f591094223b") }).pretty()
 * Find just the names of users in the users collection ==>  db.users.find({}, {"name": 1 });
 * Find just the ids of users in the users collection ==>  db.users.find({}, {"_id": 1 });
 * Find just the name and password, but ignore _id ==> db.users.find({}, {"_id" : 0, "name": 1 , 'password' : 1} );
 * Find all the field except image, including nested reviews ==> db.cafes.find({}, {"_id" : 0, "name": 1, "location" : 1, "address" : 1, "reviews" : 1 } );
 * How to drop a collection db.cafescollection.drop()
 * How to find a sub document called 'reviews' ==> db.cafescollection.find({} , {'reviews.details' : 1})
+
+### Adding
+Add a new review to the cafes collectioin ==> db.cafes.updateOne( { "_id" : ObjectId("5f4e37634a8b7ac6b9c47f5b")} , {  $push : { "reviews" : { "user_id" : ObjectId("5f4e37634a8b7ac6b9c47f5b") , "details" : "These are the details"} } })
 
 ### How to insert a document with a nested array or sub document
 `db.cafescollection.insertMany( [`
