@@ -14,8 +14,14 @@
 * How to drop a collection db.cafescollection.drop()
 * How to find a sub document called 'reviews' ==> db.cafescollection.find({} , {'reviews.details' : 1})
 
+
 ### Adding
 Add a new review to the cafes collectioin ==> db.cafes.updateOne( { "_id" : ObjectId("5f4e37634a8b7ac6b9c47f5b")} , {  $push : { "reviews" : { "user_id" : ObjectId("5f4e37634a8b7ac6b9c47f5b") , "details" : "These are the details"} } })
+
+### Removing
+Remove a favourite for a particular cafe and user ==> db.cafes.update( { "_id" : ObjectId("5f4e37634a8b7ac6b9c47f62") } , { $pull: { "favourites" : { "user_id" : ObjectId("5f4d3e76b185468fc2e9be09")}  } } )
+
+Remove a review for a particular collection == > db.cafes.update( { "_id" : ObjectId("5f4e37634a8b7ac6b9c47f62") } , { $pull: { "reviews" : { "user_id" : ObjectId("5f4d3e76b185468fc2e9be09")}  } } )
 
 ### How to insert a document with a nested array or sub document
 `db.cafescollection.insertMany( [`
@@ -41,6 +47,9 @@ db.users.find({ '_id' : ObjectId("5f4d11b9b185468fc2e9be04")} , {'favourites' : 
 
 ### How to Insert one new entry
 `db.cafescollection.insertOne(  { "name" : "The Coffee Pot", "location" : "Clare", "address" : "The Coffee Pot, St Mary's Well, Co. Clare, Ireland", "imagepath" : "images/10.jpg", "reviews" : [ { "user_id": new ObjectId("5f37de16eff979e210406d81"),"details": "Lovely coffee and very handsome staff!" }]} )`
+
+
+
 
 ### How to add a new review to a particular Cafe
 This will remove the other details
