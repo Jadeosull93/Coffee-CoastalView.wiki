@@ -13,7 +13,7 @@
 * Find all the field except image, including nested reviews ==> db.cafes.find({}, {"_id" : 0, "name": 1, "location" : 1, "address" : 1, "reviews" : 1 } );
 * Find Jades Reviews ==> db.cafes.find({"reviews.user_id" : ObjectId("5f4d3e76b185468fc2e9be09") } ).pretty()
 * How to find a specific Cafe ==> `db.cafes.find({ "name" : "Bean in Dingle" })` <br/>
-
+* Find Jades reviews for a particular Cafe ==> db.cafes.find({"_id" : ObjectId("5f4e37634a8b7ac6b9c47f61") , "reviews.user_id" : ObjectId("5f4d3e76b185468fc2e9be09") } ).pretty()
 
 ### Deleting
 * How to drop a collection db.cafescollection.drop()
