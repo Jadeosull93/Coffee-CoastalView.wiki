@@ -11,6 +11,11 @@
 * Find just the ids of users in the users collection ==>  db.users.find({}, {"_id": 1 });
 * Find just the name and password, but ignore _id ==> db.users.find({}, {"_id" : 0, "name": 1 , 'password' : 1} );
 * Find all the field except image, including nested reviews ==> db.cafes.find({}, {"_id" : 0, "name": 1, "location" : 1, "address" : 1, "reviews" : 1 } );
+* Find Jades Reviews ==> db.cafes.find({"reviews.user_id" : ObjectId("5f4d3e76b185468fc2e9be09") } ).pretty()
+* How to find a specific Cafe ==> `db.cafes.find({ "name" : "Bean in Dingle" })` <br/>
+
+
+### Deleting
 * How to drop a collection db.cafescollection.drop()
 * How to find a sub document called 'reviews' ==> db.cafescollection.find({} , {'reviews.details' : 1})
 
@@ -37,12 +42,10 @@ Remove a review for a particular collection == > db.cafes.update( { "_id" : Obje
 
 
 
-### How to find a specific Cafe
-`db.cafes.find({ "name" : "Bean in Dingle" })` <br/>
 
 
-### How to find all Favourites for a specific user
-db.users.find({ '_id' : ObjectId("5f4d11b9b185468fc2e9be04")} , {'favourites' : 1})</br>
+
+
 
 
 ### How to Insert one new entry
