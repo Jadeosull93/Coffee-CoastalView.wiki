@@ -27,6 +27,12 @@
    `"reviews.user_id" : ObjectId("5f4d3e76b185468fc2e9be09")`
 `}`
 `)`
+
+* Find out if a user already exists <br/>
+`db.getCollection('users').find({`
+    `"name" : "katie"`
+    `})`
+
 ### Deleting
 * How to drop a collection db.cafescollection.drop()
 * How to find a sub document called 'reviews' ==> db.cafescollection.find({} , {'reviews.details' : 1})
