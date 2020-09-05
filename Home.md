@@ -20,7 +20,7 @@
 * How to find a sub document called 'reviews' ==> db.cafescollection.find({} , {'reviews.details' : 1})
 
 ### Updating
-* Remove the old review for a given use
+* Remove the old review for a given use </br>
 `db.getCollection('cafes').updateOne(`
     `{"_id" : ObjectId("5f50e51c444eb08c9055403a"),"reviews.user_id" : ObjectId("5f4d3e76b185468fc2e9be09")`
         
@@ -33,7 +33,7 @@
     `}`
 `)`
 
-* Add the new review
+* Add the new review </br>
 `db.getCollection('cafes').updateOne(`
     `{"_id" : ObjectId("5f50e51c444eb08c9055403a"),"reviews.user_id" : ObjectId("5f4d3e76b185468fc2e9be09")`
         
@@ -42,6 +42,19 @@
         `$set: `
         `{`
             `"reviews.$.details" : "Really Really Really nice"`
+        `}`
+    `}`
+`)`
+
+* Update a review for a given user </br>
+`db.getCollection('cafes').updateOne(`
+    `{"_id" : ObjectId("5f50e51c444eb08c9055403a"),"reviews.user_id" : ObjectId("5f4d3e76b185468fc2e9be09")`
+        
+    `},`
+    `{`
+        `$set: `
+        `{`
+            `"reviews.$.details" : "Really Really Really Really nice"`
         `}`
     `}`
 `)`
