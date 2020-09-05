@@ -15,10 +15,16 @@
 * How to find a specific Cafe ==> `db.cafes.find({ "name" : "Bean in Dingle" })` <br/>
 * Find Jades reviews for a particular Cafe ==> db.cafes.find({"_id" : ObjectId("5f4e37634a8b7ac6b9c47f61") , "reviews.user_id" : ObjectId("5f4d3e76b185468fc2e9be09") } ).pretty()
 * Find the second array element that matches criteria ==> db.cafes.find({"reviews.1.user_name" : "Ally"})
-* Find out if a user already has left a review ==> 
+* Find out if a user already has left a review <br/>
 `db.getCollection('cafes').find(`
 `{`
     `"_id" : ObjectId("5f50e51c444eb08c9055403a"),"reviews.user_id" : ObjectId("5f4d3e76b185468fc2e9be09")`
+`}`
+`)`
+* Find a list of reviews for all Cafes for a given user <br/>
+`db.getCollection('cafes').find(`
+`{`
+   `"reviews.user_id" : ObjectId("5f4d3e76b185468fc2e9be09")`
 `}`
 `)`
 ### Deleting
