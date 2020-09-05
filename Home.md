@@ -33,6 +33,12 @@
     `"name" : "katie"`
     `})`
 
+* Find Cafes with a word in the title <br/>
+`db.cafes.find( { $text: { $search: "Cottage" } } )`
+`db.cafes.find( { $text: { $search: "Cottage Ground"} } )`
+
+
+
 ### Deleting
 * How to drop a collection db.cafescollection.drop()
 * How to find a sub document called 'reviews' ==> db.cafescollection.find({} , {'reviews.details' : 1})
