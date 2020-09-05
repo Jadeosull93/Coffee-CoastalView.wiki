@@ -60,6 +60,28 @@
 `)`
 
 
+## Using addToSet <br/>
+`db.getCollection('cafes').update(`
+    `{"_id" : ObjectId("5f50e51c444eb08c9055403a"),"reviews.user_id" : ObjectId("5f4d3e76b185468fc2e9be09")`
+        
+    `},`
+    `{`
+        `$addToSet: `
+        `{`
+            `"reviews" :`
+            `{ $each: `
+                `[ `
+                    `{`
+                        `"user_name" : "Jade",`
+                        `"user_id" : ObjectId("5f4d3e76b185468fc2e9be09"),`
+                        `"details" : "Really Really Really Really nice"`
+                    `}`
+                `]`
+           `}`
+        `}`
+    `}`
+`)`
+
 ### Adding
 Add a new review to the cafes collectioin ==> db.cafes.updateOne( { "_id" : ObjectId("5f4e37634a8b7ac6b9c47f5b")} , {  $push : { "reviews" : { "user_id" : ObjectId("5f4e37634a8b7ac6b9c47f5b") , "details" : "These are the details"} } })
 
