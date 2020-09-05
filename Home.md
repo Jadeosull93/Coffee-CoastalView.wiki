@@ -19,6 +19,33 @@
 * How to drop a collection db.cafescollection.drop()
 * How to find a sub document called 'reviews' ==> db.cafescollection.find({} , {'reviews.details' : 1})
 
+### Updating
+* Remove the old review for a given use
+`db.getCollection('cafes').updateOne(`
+    `{"_id" : ObjectId("5f50e51c444eb08c9055403a"),"reviews.user_id" : ObjectId("5f4d3e76b185468fc2e9be09")`
+        
+    `},`
+    `{`
+        `$unset: `
+        `{`
+            `"reviews.$.details" : 1`
+        `}`
+    `}`
+`)`
+
+* Add the new review
+`db.getCollection('cafes').updateOne(`
+    `{"_id" : ObjectId("5f50e51c444eb08c9055403a"),"reviews.user_id" : ObjectId("5f4d3e76b185468fc2e9be09")`
+        
+    `},`
+    `{`
+        `$set: `
+        `{`
+            `"reviews.$.details" : "Really Really Really nice"`
+        `}`
+    `}`
+`)`
+
 
 ### Adding
 Add a new review to the cafes collectioin ==> db.cafes.updateOne( { "_id" : ObjectId("5f4e37634a8b7ac6b9c47f5b")} , {  $push : { "reviews" : { "user_id" : ObjectId("5f4e37634a8b7ac6b9c47f5b") , "details" : "These are the details"} } })
