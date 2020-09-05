@@ -43,6 +43,11 @@ create an index on the name field<br/>
     `{ name: "text" } `
 `)`
 
+
+### Indexing
+* Index all files in a collection for searching<br/>
+`db.cafes.createIndex( { "$**": "text" } )`
+
 ### Deleting
 * How to drop a collection db.cafescollection.drop()
 * How to find a sub document called 'reviews' ==> db.cafescollection.find({} , {'reviews.details' : 1})
