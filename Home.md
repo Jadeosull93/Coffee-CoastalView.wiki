@@ -37,7 +37,11 @@
 `db.cafes.find( { $text: { $search: "Cottage" } } )`
 `db.cafes.find( { $text: { $search: "Cottage Ground"} } )`
 
-
+* Create a search index
+create an index on the name field<br/>
+`   db.getCollection('cafes').createIndex(`
+    `{ name: "text" } `
+`)`
 
 ### Deleting
 * How to drop a collection db.cafescollection.drop()
