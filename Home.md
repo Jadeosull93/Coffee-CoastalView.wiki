@@ -36,7 +36,7 @@
 * Find Cafes with a word in the title <br/>
 `db.cafes.find( { $text: { $search: "Cottage" } } )`
 `db.cafes.find( { $text: { $search: "Cottage Ground"} } )`
-
+`db.cafes.find( { $text: { $search: "Cottage ground", $caseSensitive: false } } )`
 * Create a search index
 create an index on the name field<br/>
 `   db.getCollection('cafes').createIndex(`
