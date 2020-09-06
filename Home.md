@@ -44,6 +44,15 @@ create an index on the name field<br/>
 `)`
 
 
+* Find top 3 cafes<br/>
+`db.cafes.aggregate([`
+`{$group:{_id:"$name", ratings_avg:{$max:"$ratings_avg"}}},`
+`{$project:{_id:0, "name":"$_id", ratings_avg:1}},`
+`{$sort:{ratings_avg:-1}},`
+`{$limit: 3}`
+`])`
+
+
 ### Indexing
 * Index all files in a collection for searching<br/>
 `db.cafes.createIndex( { "$**": "text" } )`
