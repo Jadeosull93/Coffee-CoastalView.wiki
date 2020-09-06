@@ -53,6 +53,12 @@ create an index on the name field<br/>
 `])`
 
 
+* Find top three rated Cafes - whole object<br/>
+`db.cafes.aggregate([`
+`{$sort:{ratings_avg:-1}},`
+`{$limit: 3}`
+`])`
+
 ### Indexing
 * Index all files in a collection for searching<br/>
 `db.cafes.createIndex( { "$**": "text" } )`
