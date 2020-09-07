@@ -28,6 +28,16 @@
 `}`
 `)`
 
+* Find reviews for a particular user in a particular Cafe, only returnening reviews field<br/>
+`db.getCollection('cafes').find(`
+
+    `{ `
+        `"_id" : ObjectId("5f50e51c444eb08c9055403b"),`
+        `"reviews.user_id" : ObjectId("5f4d3e76b185468fc2e9be09") },`
+    `{ "reviews.details" : 1, "_id" : 0    }`
+    
+`)`
+
 * Find out if a user already exists <br/>
 `db.getCollection('users').find({`
     `"name" : "katie"`
