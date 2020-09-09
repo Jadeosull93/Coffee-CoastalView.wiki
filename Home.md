@@ -69,7 +69,7 @@ create an index on the name field<br/>
 `db.cafes.find( { $text: { $search: "Cottage" } } )`
 `db.cafes.find( { $text: { $search: "Cottage Ground"} } )`
 `db.cafes.find( { $text: { $search: "Cottage ground", $caseSensitive: false } } )`
-### Indexing
+## Indexing
 * Index all files in a collection for searching<br/>
 `db.cafes.createIndex( { "$**": "text" } )`
 
@@ -92,12 +92,12 @@ create an index on the name field<br/>
 
 
 
-### Deleting
+## Deleting
 * How to drop a collection db.cafescollection.drop()
 
 
-### Updating
-### How to update the users password
+## Updating
+* How to update the users password
 `db.users.updateOne({ "name" : "Jade" }, {"$set": {'password': "JDJiJDEyJFRlWnRMSGZHUlU4TlFXMlVBaEhuck85QWxDWngwR1lKbmtUWE9xWXBHMzl2TzVocDFJRlFT", }}, upsert=true)`<br/>
 
 * Remove the old review for a given use <br/>
@@ -161,7 +161,7 @@ create an index on the name field<br/>
 `)`
 
 ### Adding
-## How to add a favourite to users
+* How to add a favourite to users
 db.users.update({"name" : "JadeO"}, { $addToSet: { favourites: ObjectId("5f4bca9026e1755ced5287ba") }} )<br/>
 ## how to add a new review to the reviews array<br/>
 `var moher = db.cafes.findOne({name: "Moher Cottage"})`<br/>
@@ -169,19 +169,19 @@ db.users.update({"name" : "JadeO"}, { $addToSet: { favourites: ObjectId("5f4bca9
 or use this method <br/>
 `db.cafes.findOne({name: "Moher Cottage"}).reviews[moher.reviews.length] = {  "user_name" : "John", "details" : "Really nice staff , atmosphere and food" }`<br/>
 
-Add a new review to the cafes collectioin ==> db.cafes.updateOne( { "_id" : ObjectId("5f4e37634a8b7ac6b9c47f5b")} , {  $push : { "reviews" : { "user_id" : ObjectId("5f4e37634a8b7ac6b9c47f5b") , "details" : "These are the details"} } })<br/>
+* Add a new review to the cafes collectioin ==> db.cafes.updateOne( { "_id" : ObjectId("5f4e37634a8b7ac6b9c47f5b")} , {  $push : { "reviews" : { "user_id" : ObjectId("5f4e37634a8b7ac6b9c47f5b") , "details" : "These are the details"} } })<br/>
 
-## How to add a new review to a particular Cafe<br/>
+* How to add a new review to a particular Cafe<br/>
 This will remove the other details<br/>
 `db.cafes.update({ "name" : "Bean in Dingle" } , {"reviews" : [ { "user_name" : "Jade", "details" : "Ah Lads fabulous  location and very helpful staff!" } ] })` <br/>
 
 ### Removing
-Remove a favourite for a particular cafe and user ==> db.cafes.update( { "_id" : ObjectId("5f4e37634a8b7ac6b9c47f62") } , { $pull: { "favourites" : { "user_id" : ObjectId("5f4d3e76b185468fc2e9be09")}  } } )
+* Remove a favourite for a particular cafe and user ==> db.cafes.update( { "_id" : ObjectId("5f4e37634a8b7ac6b9c47f62") } , { $pull: { "favourites" : { "user_id" : ObjectId("5f4d3e76b185468fc2e9be09")}  } } )
 
-Remove a review for a particular collection == > db.cafes.update( { "_id" : ObjectId("5f4e37634a8b7ac6b9c47f62") } , { $pull: { "reviews" : { "user_id" : ObjectId("5f4d3e76b185468fc2e9be09")}  } } )<br/>
+* Remove a review for a particular collection == > db.cafes.update( { "_id" : ObjectId("5f4e37634a8b7ac6b9c47f62") } , { $pull: { "reviews" : { "user_id" : ObjectId("5f4d3e76b185468fc2e9be09")}  } } )<br/>
 
 ### Inserting
-## How to insert a document with a nested array or sub document
+* How to insert a document with a nested array or sub document
 `db.cafescollection.insertMany( [`
 `{ "name" : "Moher Cottage", "location" : "Clare", "address" : "Cliffs of Moher, St Brigid's Well, Co. Clare, Ireland", "imagepath" : "images/1.jpg", "reviews" : [ { "user_id": new ObjectId("5f37de16eff979e210406d81"),"details": "Lovely coffee and very handsome staff!" },] },`<br/>
 `{ "name" : "Dodi", "location" : "Clare", "address" : "Main St, Dough, Lahinch, Co. Clare, Ireland", "imagepath" : "images/2.jpg","reviews" : [ { "user_id": new ObjectId("5f37de16eff979e210406d81"),"details": "Lovely coffee and  helpful staff!" },] },`<br/>
@@ -193,11 +193,12 @@ Remove a review for a particular collection == > db.cafes.update( { "_id" : Obje
 `{ "name" : "The Old Barracks Roastery", "location" : "Tipperary", "address" : "Birdhill, Co. Tipperary ", "imagepath" : "images/8.jpg", "reviews" :  [ { "user_id": new ObjectId("5f37de16eff979e210406d81"),"details": "Lovely location and very helpful staff!" },] },`
 `])`<br/>
 
-## How to Insert one new entry
+* How to Insert one new entry
 `db.cafescollection.insertOne(  { "name" : "The Coffee Pot", "location" : "Clare", "address" : "The Coffee Pot, St Mary's Well, Co. Clare, Ireland", "imagepath" : "images/10.jpg", "reviews" : [ { "user_id": new ObjectId("5f37de16eff979e210406d81"),"details": "Lovely coffee and very handsome staff!" }]} )`
 
 
-### how to join two collections, combining review and user details
+# Joins
+* how to join two collections, combining review and user details
  db.cafes.aggregate([{ $lookup: { from: "users" , localField: "user_id", foreignField: "user_id", as: "userdetails" }  }]).pretty()
 
 
