@@ -15,7 +15,7 @@
 * How to find a specific Cafe ==> `db.cafes.find({ "name" : "Bean in Dingle" })` <br/>
 * Find Jades reviews for a particular Cafe ==> db.cafes.find({"_id" : ObjectId("5f4e37634a8b7ac6b9c47f61") , "reviews.user_id" : ObjectId("5f4d3e76b185468fc2e9be09") } ).pretty()
 * Find the second array element that matches criteria ==> db.cafes.find({"reviews.1.user_name" : "Ally"})
-### How to find a specific instance<br/>
+* How to find a specific instance<br/>
 `var moher = db.cafes.findOne({name: "Moher Cottage"})`<br/>
 If we now type `moher` <br/>
 `{`
