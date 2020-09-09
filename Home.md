@@ -15,6 +15,22 @@
 * How to find a specific Cafe ==> `db.cafes.find({ "name" : "Bean in Dingle" })` <br/>
 * Find Jades reviews for a particular Cafe ==> db.cafes.find({"_id" : ObjectId("5f4e37634a8b7ac6b9c47f61") , "reviews.user_id" : ObjectId("5f4d3e76b185468fc2e9be09") } ).pretty()
 * Find the second array element that matches criteria ==> db.cafes.find({"reviews.1.user_name" : "Ally"})
+### How to find a specific instance<br/>
+`var moher = db.cafes.findOne({name: "Moher Cottage"})`<br/>
+If we now type `moher` <br/>
+`{`
+	`"_id" : ObjectId("5f46bb2d4c002f5910942206"),`
+	`"name" : "Moher Cottage",`
+	`"location" : "Clare",`
+	`"address" : "Cliffs of Moher, St Brigid's Well, Co. Clare, Ireland",`
+	`"imagepath" : "static/images/1.jpg",`
+	`"reviews" : [`
+		`{`
+			`"user_name" : "Jade",`
+			`"details" : "Lovely coffee and very handsome staff!"`
+		`}`
+	`]`
+`}`<br/>
 * Find out if a user already has left a review <br/>
 `db.getCollection('cafes').find(`
 `{`
@@ -26,7 +42,7 @@
 `{`
    `"reviews.user_id" : ObjectId("5f4d3e76b185468fc2e9be09")`
 `}`
-`)`
+`)`<br/>
 
 * Find reviews for a particular user in a particular Cafe, only returnening reviews field<br/>
 `db.getCollection('cafes').find(`
@@ -44,14 +60,18 @@
     `})`
 
 * Find Cafes with a word in the title <br/>
-`db.cafes.find( { $text: { $search: "Cottage" } } )`
-`db.cafes.find( { $text: { $search: "Cottage Ground"} } )`
-`db.cafes.find( { $text: { $search: "Cottage ground", $caseSensitive: false } } )`
-* Create a search index
+First create an index<br/>
+** Create a search index<br/>
 create an index on the name field<br/>
 `   db.getCollection('cafes').createIndex(`
     `{ name: "text" } `
 `)`
+`db.cafes.find( { $text: { $search: "Cottage" } } )`
+`db.cafes.find( { $text: { $search: "Cottage Ground"} } )`
+`db.cafes.find( { $text: { $search: "Cottage ground", $caseSensitive: false } } )`
+### Indexing
+* Index all files in a collection for searching<br/>
+`db.cafes.createIndex( { "$**": "text" } )`
 
 
 * Find top 3 cafes<br/>
@@ -62,6 +82,7 @@ create an index on the name field<br/>
 `{$limit: 3}`
 `])`
 
+* How to find a sub document called 'reviews' ==> db.cafescollection.find({} , {'reviews.details' : 1})
 
 * Find top three rated Cafes - whole object<br/>
 `db.cafes.aggregate([`
@@ -69,15 +90,16 @@ create an index on the name field<br/>
 `{$limit: 3}`
 `])`
 
-### Indexing
-* Index all files in a collection for searching<br/>
-`db.cafes.createIndex( { "$**": "text" } )`
+
 
 ### Deleting
 * How to drop a collection db.cafescollection.drop()
-* How to find a sub document called 'reviews' ==> db.cafescollection.find({} , {'reviews.details' : 1})
+
 
 ### Updating
+### How to update the users password
+`db.users.updateOne({ "name" : "Jade" }, {"$set": {'password': "JDJiJDEyJFRlWnRMSGZHUlU4TlFXMlVBaEhuck85QWxDWngwR1lKbmtUWE9xWXBHMzl2TzVocDFJRlFT", }}, upsert=true)`<br/>
+
 * Remove the old review for a given use <br/>
 `db.getCollection('cafes').updateOne(`
     `{"_id" : ObjectId("5f50e51c444eb08c9055403a"),"reviews.user_id" : ObjectId("5f4d3e76b185468fc2e9be09")`        
@@ -139,14 +161,27 @@ create an index on the name field<br/>
 `)`
 
 ### Adding
-Add a new review to the cafes collectioin ==> db.cafes.updateOne( { "_id" : ObjectId("5f4e37634a8b7ac6b9c47f5b")} , {  $push : { "reviews" : { "user_id" : ObjectId("5f4e37634a8b7ac6b9c47f5b") , "details" : "These are the details"} } })
+## How to add a favourite to users
+db.users.update({"name" : "JadeO"}, { $addToSet: { favourites: ObjectId("5f4bca9026e1755ced5287ba") }} )<br/>
+## how to add a new review to the reviews array<br/>
+`var moher = db.cafes.findOne({name: "Moher Cottage"})`<br/>
+`moher.reviews[moher.reviews.length] = {  "user_name" : "Precious", "details" : "Really nice staff and food" }` <br/>
+or use this method <br/>
+`db.cafes.findOne({name: "Moher Cottage"}).reviews[moher.reviews.length] = {  "user_name" : "John", "details" : "Really nice staff , atmosphere and food" }`<br/>
+
+Add a new review to the cafes collectioin ==> db.cafes.updateOne( { "_id" : ObjectId("5f4e37634a8b7ac6b9c47f5b")} , {  $push : { "reviews" : { "user_id" : ObjectId("5f4e37634a8b7ac6b9c47f5b") , "details" : "These are the details"} } })<br/>
+
+## How to add a new review to a particular Cafe<br/>
+This will remove the other details<br/>
+`db.cafes.update({ "name" : "Bean in Dingle" } , {"reviews" : [ { "user_name" : "Jade", "details" : "Ah Lads fabulous  location and very helpful staff!" } ] })` <br/>
 
 ### Removing
 Remove a favourite for a particular cafe and user ==> db.cafes.update( { "_id" : ObjectId("5f4e37634a8b7ac6b9c47f62") } , { $pull: { "favourites" : { "user_id" : ObjectId("5f4d3e76b185468fc2e9be09")}  } } )
 
-Remove a review for a particular collection == > db.cafes.update( { "_id" : ObjectId("5f4e37634a8b7ac6b9c47f62") } , { $pull: { "reviews" : { "user_id" : ObjectId("5f4d3e76b185468fc2e9be09")}  } } )
+Remove a review for a particular collection == > db.cafes.update( { "_id" : ObjectId("5f4e37634a8b7ac6b9c47f62") } , { $pull: { "reviews" : { "user_id" : ObjectId("5f4d3e76b185468fc2e9be09")}  } } )<br/>
 
-### How to insert a document with a nested array or sub document
+### Inserting
+## How to insert a document with a nested array or sub document
 `db.cafescollection.insertMany( [`
 `{ "name" : "Moher Cottage", "location" : "Clare", "address" : "Cliffs of Moher, St Brigid's Well, Co. Clare, Ireland", "imagepath" : "images/1.jpg", "reviews" : [ { "user_id": new ObjectId("5f37de16eff979e210406d81"),"details": "Lovely coffee and very handsome staff!" },] },`<br/>
 `{ "name" : "Dodi", "location" : "Clare", "address" : "Main St, Dough, Lahinch, Co. Clare, Ireland", "imagepath" : "images/2.jpg","reviews" : [ { "user_id": new ObjectId("5f37de16eff979e210406d81"),"details": "Lovely coffee and  helpful staff!" },] },`<br/>
@@ -158,65 +193,17 @@ Remove a review for a particular collection == > db.cafes.update( { "_id" : Obje
 `{ "name" : "The Old Barracks Roastery", "location" : "Tipperary", "address" : "Birdhill, Co. Tipperary ", "imagepath" : "images/8.jpg", "reviews" :  [ { "user_id": new ObjectId("5f37de16eff979e210406d81"),"details": "Lovely location and very helpful staff!" },] },`
 `])`<br/>
 
-
-
-
-
-
-
-
-
-### How to Insert one new entry
+## How to Insert one new entry
 `db.cafescollection.insertOne(  { "name" : "The Coffee Pot", "location" : "Clare", "address" : "The Coffee Pot, St Mary's Well, Co. Clare, Ireland", "imagepath" : "images/10.jpg", "reviews" : [ { "user_id": new ObjectId("5f37de16eff979e210406d81"),"details": "Lovely coffee and very handsome staff!" }]} )`
 
-
-
-
-### How to add a new review to a particular Cafe
-This will remove the other details
-`db.cafes.update({ "name" : "Bean in Dingle" } , {"reviews" : [ { "user_name" : "Jade", "details" : "Ah Lads fabulous  location and very helpful staff!" } ] })` <br/>
-
-### How to add a favourite to users
-db.users.update({"name" : "JadeO"}, { $addToSet: { favourites: ObjectId("5f4bca9026e1755ced5287ba") }} )<br/>
-
-
-
-This replaces the whole review
-`db.cafes.update({ "name" : "Bean in Dingle" } , {"$set": {"reviews" : [ { "user_name" : "Jade", "details" : "Ah Lads fabulous  location and very helpful staff!" } ] }}, upsert=true)` <br/>
-
-### How to update the users password
-`db.users.updateOne({ "name" : "Jade" }, {"$set": {'password': "JDJiJDEyJFRlWnRMSGZHUlU4TlFXMlVBaEhuck85QWxDWngwR1lKbmtUWE9xWXBHMzl2TzVocDFJRlFT", }}, upsert=true)`
 
 ### how to join two collections, combining review and user details
  db.cafes.aggregate([{ $lookup: { from: "users" , localField: "user_id", foreignField: "user_id", as: "userdetails" }  }]).pretty()
 
 
-### how to insert data into an existing sub document
 
 
 
-### How to find a specific instance
-`var moher = db.cafes.findOne({name: "Moher Cottage"})`<br/>
-If we now type `moher` <br/>
-`{`
-	`"_id" : ObjectId("5f46bb2d4c002f5910942206"),`
-	`"name" : "Moher Cottage",`
-	`"location" : "Clare",`
-	`"address" : "Cliffs of Moher, St Brigid's Well, Co. Clare, Ireland",`
-	`"imagepath" : "static/images/1.jpg",`
-	`"reviews" : [`
-		`{`
-			`"user_name" : "Jade",`
-			`"details" : "Lovely coffee and very handsome staff!"`
-		`}`
-	`]`
-`}`
-
-### how to add a new review to the reviews array
-`var moher = db.cafes.findOne({name: "Moher Cottage"})`<br/>
-`moher.reviews[moher.reviews.length] = {  "user_name" : "Precious", "details" : "Really nice staff and food" }` <br/>
-or use this method <br/>
-`db.cafes.findOne({name: "Moher Cottage"}).reviews[moher.reviews.length] = {  "user_name" : "John", "details" : "Really nice staff , atmosphere and food" }`<br/>
 
 # MongoDB
 ## Useful Links
