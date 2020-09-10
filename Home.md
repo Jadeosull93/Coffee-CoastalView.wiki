@@ -221,3 +221,10 @@ This will remove the other details<br/>
 
 # Heroku
 [Setting up Heroku](https://stackabuse.com/deploying-a-flask-application-to-heroku/)
+
+# Test Email Account
+Login: osullivanccuserjade@gmail.com
+Password: guess?
+Less secure app access must be enabled
+
+
