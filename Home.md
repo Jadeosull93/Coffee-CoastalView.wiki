@@ -214,13 +214,15 @@ This will remove the other details<br/>
 * [How to insert data into an existing sub document](https://stackoverflow.com/questions/40758606/how-to-insert-document-or-fields-in-nested-documents-in-mongo)
 
 # Flask
+## [Sending Email in Flask](https://www.twilio.com/blog/2018/03/send-email-programmatically-with-gmail-python-and-flask.html)
 ## Useful Links
 * [Very code tutorial on Flask](https://blog.miguelgrinberg.com/post/the-flask-mega-tutorial-part-iii-web-forms) 
 
 
 
 # Heroku
-[Setting up Heroku](https://stackabuse.com/deploying-a-flask-application-to-heroku/)
+* [Setting up Heroku](https://stackabuse.com/deploying-a-flask-application-to-heroku/)
+* [Config Variables](https://devcenter.heroku.com/articles/getting-started-with-python#define-config-vars)
 
 # Test Email Account
 Login: osullivanccuserjade@gmail.com
