@@ -216,6 +216,7 @@ This will remove the other details<br/>
 # Flask
 * [Sending Email in Flask](https://www.twilio.com/blog/2018/03/send-email-programmatically-with-gmail-python-and-flask.html)
 ## Useful Links
+* [Flash Messaging](https://blog.tecladocode.com/flashing-messages-with-flask/)
 * [Very code tutorial on Flask](https://blog.miguelgrinberg.com/post/the-flask-mega-tutorial-part-iii-web-forms) 
 
 ## Test Frame work
